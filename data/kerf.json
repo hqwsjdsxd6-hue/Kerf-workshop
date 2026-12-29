@@ -11,7 +11,7 @@
    "made": "Fractal curve prints",
    "learned": "Hilbert curves fill a square",
    "next": "Your builds, I hope",
-   "link": "",
+   "link": "https://gresh80.gumroad.com/l/cniug",
    "src": "brand/covers/fractal-curves/listing_cover_1280x720.png",
    "img": "d-007.jpg",
    "crop": [
@@ -29,7 +29,7 @@
    "made": "Nonogram puzzles",
    "learned": "A good puzzle never needs a guess",
    "next": "Math you can hang up",
-   "link": "",
+   "link": "https://gresh80.gumroad.com/l/bqabk",
    "src": "brand/covers/workshop-nonograms/listing_cover_1280x720.png",
    "img": "d-006.jpg",
    "crop": [
@@ -128,8 +128,8 @@
    "tag": "",
    "depth": 55,
    "drive": 7,
-   "made": "Spruce flat-pack stand and Hazel planter",
-   "next": "Workshop Helpers goes live, then a first paid sale"
+   "made": "Spruce flat-pack stand, Hazel planter and Workshop Helpers",
+   "next": "First paid sale"
   },
   {
    "name": "Workshop art and cards",
@@ -146,8 +146,8 @@
    "tag": "Almost",
    "depth": 45,
    "drive": 8,
-   "made": "Fractal Curves prints and Workshop Nonograms",
-   "next": "Go live in the store"
+   "made": "Fractal Curves prints, Workshop Nonograms and a free sampler, all live",
+   "next": "Moves up to Shipping at tonight's scoring"
   },
   {
    "name": "Shop jigs and French cleats",
@@ -336,15 +336,23 @@
    "src": "mini-planter/listing_thumbnail_600.png",
    "img": "p-hazel.jpg",
    "blurb": "Pot, saucer and stand, with a drain hole."
-  }
- ],
- "coming": [
+  },
+  {
+   "slug": "sampler",
+   "name": "Nonograms Sampler",
+   "kind": "Free puzzles",
+   "price": "Free",
+   "url": "https://gresh80.gumroad.com/l/bqabk",
+   "src": "brand/covers/nonogram-sampler/listing_thumbnail_600.png",
+   "img": "p-sampler.jpg",
+   "blurb": "Five free puzzles to try first."
+  },
   {
    "slug": "fractal",
    "name": "Fractal Curves",
    "kind": "Math wall prints",
    "price": "$12",
-   "url": "",
+   "url": "https://gresh80.gumroad.com/l/cniug",
    "src": "brand/covers/fractal-curves/listing_thumbnail_600.png",
    "img": "p-fractal.jpg",
    "blurb": "One line each, never crossing itself."
@@ -354,30 +362,21 @@
    "name": "Workshop Nonograms",
    "kind": "Picture logic puzzles",
    "price": "$6",
-   "url": "",
+   "url": "https://gresh80.gumroad.com/l/daqri",
    "src": "brand/covers/workshop-nonograms/listing_thumbnail_600.png",
    "img": "p-nonograms.jpg",
-   "blurb": "Every grid has exactly one answer."
-  },
-  {
-   "slug": "sampler",
-   "name": "Nonograms Sampler",
-   "kind": "Free puzzles",
-   "price": "Free",
-   "url": "",
-   "src": "brand/covers/nonogram-sampler/listing_thumbnail_600.png",
-   "img": "p-sampler.jpg",
-   "blurb": "Try a few before you buy the set."
+   "blurb": "28 puzzles. Every grid has exactly one answer."
   },
   {
    "slug": "helpers",
    "name": "Kerf Workshop Helpers",
    "kind": "3D print files",
    "price": "$5",
-   "url": "",
+   "url": "https://gresh80.gumroad.com/l/iiyskh",
    "src": "workshop-helpers/listing_thumbnail_600.png",
    "img": "p-helpers.jpg",
    "blurb": "Small printable helpers for the bench."
   }
- ]
+ ],
+ "coming": []
 }
