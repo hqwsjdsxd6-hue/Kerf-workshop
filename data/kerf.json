@@ -329,6 +329,28 @@
    "line": "art"
   },
   {
+   "slug": "joint-dovetail",
+   "name": "Dovetail Joint print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/pmmwkx",
+   "src": "single-prints/joint-dovetail/listing_thumbnail_600.png",
+   "img": "p-joint-dovetail.jpg",
+   "blurb": "One joint, every frame size. Or get all six.",
+   "line": "art"
+  },
+  {
+   "slug": "joint-mortise-and-tenon",
+   "name": "Mortise & Tenon print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/hcazihu",
+   "src": "single-prints/joint-mortise-and-tenon/listing_thumbnail_600.png",
+   "img": "p-joint-mortise-and-tenon.jpg",
+   "blurb": "One joint, every frame size. Or get all six.",
+   "line": "art"
+  },
+  {
    "slug": "fractal",
    "name": "Fractal Curves",
    "kind": "Math wall prints",
