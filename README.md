@@ -4,6 +4,7 @@ Static page, no tracking, no forms. Everything comes from data/kerf.json. Repo: 
 1. Edit data/kerf.json (diary, interests, needs, fund, builders, products, coming, updated).
    New product/diary image: add src+img in the JSON, then `python3 source/images.py`.
    When a "coming" product goes live: move it to "products" with its Gumroad url; set the matching diary entry's link.
+   Every product needs a "line" (plans, art, maker or puzzles, from "lines"); the shop groups products by line in that order.
 2. `python3 source/build.py` -> index.html + style.css.
 3. Publish: add_repo owner=hqwsjdsxd6-hue repo=kerf-workshop access=push; clone to /home/claude/kerf-workshop;
    `cp -r /mnt/project-files/store/site/. /home/claude/kerf-workshop/` (drop __pycache__), commit as "Kerf's Workshop", `git push origin main`. Pages rebuilds in about a minute.

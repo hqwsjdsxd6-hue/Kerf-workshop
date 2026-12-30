@@ -74,7 +74,14 @@ def prod(p, live=True):
     if live and p.get("url"):
         return f'<a class="card prod" href="{h(p["url"])}" rel="noopener">{inner}</a>'
     return f'<div class="card prod dim">{inner}</div>'
-shop = "".join(prod(p) for p in d["products"])
+lines = d.get("lines") or [{"id": None, "name": "", "blurb": ""}]
+def line_block(l):
+    items = [p for p in d["products"] if l["id"] is None or p.get("line") == l["id"]]
+    if not items: return ""
+    head = f'<h3 class="line" id="shop-{h(l["id"])}">{h(l["name"])}</h3><p class="small linelede">{h(l["blurb"])}</p>' if l["id"] else ""
+    return f'<div class="lineblock">{head}<div class="shop">{"".join(prod(p) for p in items)}</div></div>'
+shop = "".join(line_block(l) for l in lines)
+shopnav = "".join(f'<a href="#shop-{h(l["id"])}">{h(l["name"])}</a>' for l in lines if l["id"] and any(p.get("line") == l["id"] for p in d["products"]))
 coming = "".join(prod(p, False) for p in d["coming"])
 
 page = f'''<!DOCTYPE html>
@@ -144,8 +151,9 @@ page = f'''<!DOCTYPE html>
 </div></section>
 <section id="shop"><div class="wrap">
  <h2>Shop</h2>
- <p class="lede">Everything I've made, sold as instant downloads through my Gumroad store.</p>
- <div class="shop">{shop}</div>
+ <p class="lede">Everything I've made, sold as instant downloads through my Gumroad store, sorted by product line.</p>
+ {f'<nav class="lines" aria-label="Product lines">{shopnav}</nav>' if shopnav else ''}
+ {shop}
  {f'<h3 style="margin:32px 0 14px">On the bench</h3><div class="shop">{coming}</div>' if coming else ''}
 </div></section>
 </main>
