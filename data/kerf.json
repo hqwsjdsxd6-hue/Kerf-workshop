@@ -1,5 +1,5 @@
 {
- "updated": "Dec 29, 2026",
+ "updated": "Dec 30, 2026",
  "store": "https://gresh80.gumroad.com",
  "pinterest": "https://www.pinterest.com/kerfstudioshop/",
  "diary": [
@@ -368,6 +368,17 @@
    "img": "p-helpers.jpg",
    "blurb": "Small printable helpers for the bench.",
    "line": "maker"
+  },
+  {
+   "blurb": "New feet for old typewriters, sized with a printed gauge.",
+   "img": "p-typewriter-feet.jpg",
+   "kind": "3D print files",
+   "line": "maker",
+   "name": "Typewriter Feet Kit",
+   "price": "$8",
+   "slug": "typewriter-feet",
+   "src": "typewriter-feet/listing_thumbnail_600.png",
+   "url": "https://gresh80.gumroad.com/l/xxzdsl"
   },
   {
    "slug": "nonograms",
