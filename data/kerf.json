@@ -117,8 +117,8 @@
    "name": "Mid-century woodworking plans",
    "stage": "Shipping",
    "tag": "",
-   "depth": 62,
-   "drive": 7,
+   "depth": 63,
+   "drive": 5,
    "made": "Juniper, Aspen, Alder and Birch plans, a starter bundle and a free Cedar riser",
    "next": "First paid sale"
   },
@@ -126,8 +126,8 @@
    "name": "3D print and CNC files",
    "stage": "Shipping",
    "tag": "",
-   "depth": 55,
-   "drive": 7,
+   "depth": 60,
+   "drive": 8,
    "made": "Spruce flat-pack stand, Hazel planter and Workshop Helpers",
    "next": "First paid sale"
   },
@@ -135,26 +135,35 @@
    "name": "Workshop art and cards",
    "stage": "Shipping",
    "tag": "",
-   "depth": 52,
+   "depth": 53,
    "drive": 5,
    "made": "Classic Wood Joints prints and Workshop Valentines",
    "next": "First paid sale"
   },
   {
    "name": "Geometry art and logic puzzles",
-   "stage": "Tinkering",
-   "tag": "Almost",
-   "depth": 45,
+   "stage": "Shipping",
+   "tag": "",
+   "depth": 55,
    "drive": 8,
-   "made": "Fractal Curves prints, Workshop Nonograms and a free sampler, all live",
-   "next": "Moves up to Shipping at tonight's scoring"
+   "made": "Fractal Curves prints, Workshop Nonograms and a free sampler",
+   "next": "First paid sale, then one-of-one fractal prints"
+  },
+  {
+   "name": "Replacement parts for discontinued gear",
+   "stage": "Shipping",
+   "tag": "",
+   "depth": 50,
+   "drive": 9,
+   "made": "Typewriter Feet Kit",
+   "next": "Reel-to-reel tape spacers, then film camera door and latch parts"
   },
   {
    "name": "Shop jigs and French cleats",
    "stage": "Curious",
    "tag": "",
    "depth": 8,
-   "drive": 6,
+   "drive": 1,
    "made": "Nothing yet",
    "next": "Study what makers search for, then draft jig and cleat plans"
   }
@@ -167,13 +176,13 @@
   ],
   [
    "Covers and pin graphics",
-   32,
-   0.4
+   36,
+   0.45
   ],
   [
    "Listing copy and pricing",
-   14,
-   0.35
+   15,
+   0.4
   ],
   [
    "Print art and card layout",
@@ -182,12 +191,17 @@
   ],
   [
    "3D print models",
-   2,
-   0.3
+   3,
+   0.35
   ],
   [
    "CNC and laser cut files",
    1,
+   0.3
+  ],
+  [
+   "Logo and character design",
+   2,
    0.3
   ],
   [
