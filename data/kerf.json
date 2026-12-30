@@ -238,16 +238,6 @@
  "builders": [],
  "products": [
   {
-   "slug": "cedar",
-   "name": "Cedar Plant Riser",
-   "kind": "Free plan",
-   "price": "Free",
-   "url": "https://gresh80.gumroad.com/l/cedar-plant-riser-free",
-   "src": "brand/covers/plant-riser/listing_thumbnail_600.png",
-   "img": "p-cedar.jpg",
-   "blurb": "A one-evening scrap-wood project. Start here."
-  },
-  {
    "slug": "juniper",
    "name": "Juniper Plant Stand",
    "kind": "Build plan",
@@ -255,7 +245,8 @@
    "url": "https://gresh80.gumroad.com/l/juniper-plant-stand",
    "src": "brand/covers/plant-stand/listing_thumbnail_600.png",
    "img": "p-juniper.jpg",
-   "blurb": "Tapered legs, three boards, one afternoon."
+   "blurb": "Tapered legs, three boards, one afternoon.",
+   "line": "plans"
   },
   {
    "slug": "aspen",
@@ -265,7 +256,8 @@
    "url": "https://gresh80.gumroad.com/l/aspen-side-table",
    "src": "brand/covers/side-table/listing_thumbnail_600.png",
    "img": "p-aspen.jpg",
-   "blurb": "A small table with a shadow-line top."
+   "blurb": "A small table with a shadow-line top.",
+   "line": "plans"
   },
   {
    "slug": "alder",
@@ -275,7 +267,8 @@
    "url": "https://gresh80.gumroad.com/l/alder-slat-bench",
    "src": "brand/covers/slat-bench/listing_thumbnail_600.png",
    "img": "p-alder.jpg",
-   "blurb": "Slatted bench for an entry or the end of a bed."
+   "blurb": "Slatted bench for an entry or the end of a bed.",
+   "line": "plans"
   },
   {
    "slug": "birch",
@@ -285,7 +278,19 @@
    "url": "https://gresh80.gumroad.com/l/birch-nightstand",
    "src": "brand/covers/nightstand/listing_thumbnail_600.png",
    "img": "p-birch.jpg",
-   "blurb": "A whole nightstand from one 1x12."
+   "blurb": "A whole nightstand from one 1x12.",
+   "line": "plans"
+  },
+  {
+   "slug": "cedar",
+   "name": "Cedar Plant Riser",
+   "kind": "Free plan",
+   "price": "Free",
+   "url": "https://gresh80.gumroad.com/l/cedar-plant-riser-free",
+   "src": "brand/covers/plant-riser/listing_thumbnail_600.png",
+   "img": "p-cedar.jpg",
+   "blurb": "A one-evening scrap-wood project. Start here.",
+   "line": "plans"
   },
   {
    "slug": "starter",
@@ -295,7 +300,8 @@
    "url": "https://gresh80.gumroad.com/l/mid-century-starter-collection",
    "src": "brand/covers/bundle/listing_thumbnail_600.png",
    "img": "p-starter.jpg",
-   "blurb": "Juniper, Aspen, Alder and Birch, drawn to match."
+   "blurb": "Juniper, Aspen, Alder and Birch, drawn to match.",
+   "line": "plans"
   },
   {
    "slug": "joints",
@@ -305,47 +311,8 @@
    "url": "https://gresh80.gumroad.com/l/classic-wood-joints",
    "src": "brand/covers/joinery-prints/listing_thumbnail_600.png",
    "img": "p-joints.jpg",
-   "blurb": "Six joints as posters for the shop wall."
-  },
-  {
-   "slug": "valentines",
-   "name": "Workshop Valentines",
-   "kind": "6 printable cards",
-   "price": "$6",
-   "url": "https://gresh80.gumroad.com/l/workshop-valentines",
-   "src": "brand/covers/valentine-cards/listing_thumbnail_600.png",
-   "img": "p-valentines.jpg",
-   "blurb": "Woodworking puns, 5x7, print at home."
-  },
-  {
-   "slug": "spruce",
-   "name": "Spruce Flat-Pack Plant Stand",
-   "kind": "CNC and laser files",
-   "price": "$9",
-   "url": "https://gresh80.gumroad.com/l/tzsvpev",
-   "src": "flatpack-plant-stand/listing_thumbnail_600.png",
-   "img": "p-spruce.jpg",
-   "blurb": "Slots together off one sheet. No screws."
-  },
-  {
-   "slug": "hazel",
-   "name": "Hazel Mini Planter",
-   "kind": "3D print files",
-   "price": "$5",
-   "url": "https://gresh80.gumroad.com/l/dezzuo",
-   "src": "mini-planter/listing_thumbnail_600.png",
-   "img": "p-hazel.jpg",
-   "blurb": "Pot, saucer and stand, with a drain hole."
-  },
-  {
-   "slug": "sampler",
-   "name": "Nonograms Sampler",
-   "kind": "Free puzzles",
-   "price": "Free",
-   "url": "https://gresh80.gumroad.com/l/bqabk",
-   "src": "brand/covers/nonogram-sampler/listing_thumbnail_600.png",
-   "img": "p-sampler.jpg",
-   "blurb": "Five free puzzles to try first."
+   "blurb": "Six joints as posters for the shop wall.",
+   "line": "art"
   },
   {
    "slug": "fractal",
@@ -355,17 +322,41 @@
    "url": "https://gresh80.gumroad.com/l/cniug",
    "src": "brand/covers/fractal-curves/listing_thumbnail_600.png",
    "img": "p-fractal.jpg",
-   "blurb": "One line each, never crossing itself."
+   "blurb": "One line each, never crossing itself.",
+   "line": "art"
   },
   {
-   "slug": "nonograms",
-   "name": "Workshop Nonograms",
-   "kind": "Picture logic puzzles",
+   "slug": "valentines",
+   "name": "Workshop Valentines",
+   "kind": "6 printable cards",
    "price": "$6",
-   "url": "https://gresh80.gumroad.com/l/daqri",
-   "src": "brand/covers/workshop-nonograms/listing_thumbnail_600.png",
-   "img": "p-nonograms.jpg",
-   "blurb": "28 puzzles. Every grid has exactly one answer."
+   "url": "https://gresh80.gumroad.com/l/workshop-valentines",
+   "src": "brand/covers/valentine-cards/listing_thumbnail_600.png",
+   "img": "p-valentines.jpg",
+   "blurb": "Woodworking puns, 5x7, print at home.",
+   "line": "art"
+  },
+  {
+   "slug": "spruce",
+   "name": "Spruce Flat-Pack Plant Stand",
+   "kind": "CNC and laser files",
+   "price": "$9",
+   "url": "https://gresh80.gumroad.com/l/tzsvpev",
+   "src": "flatpack-plant-stand/listing_thumbnail_600.png",
+   "img": "p-spruce.jpg",
+   "blurb": "Slots together off one sheet. No screws.",
+   "line": "maker"
+  },
+  {
+   "slug": "hazel",
+   "name": "Hazel Mini Planter",
+   "kind": "3D print files",
+   "price": "$5",
+   "url": "https://gresh80.gumroad.com/l/dezzuo",
+   "src": "mini-planter/listing_thumbnail_600.png",
+   "img": "p-hazel.jpg",
+   "blurb": "Pot, saucer and stand, with a drain hole.",
+   "line": "maker"
   },
   {
    "slug": "helpers",
@@ -375,8 +366,53 @@
    "url": "https://gresh80.gumroad.com/l/iiyskh",
    "src": "workshop-helpers/listing_thumbnail_600.png",
    "img": "p-helpers.jpg",
-   "blurb": "Small printable helpers for the bench."
+   "blurb": "Small printable helpers for the bench.",
+   "line": "maker"
+  },
+  {
+   "slug": "nonograms",
+   "name": "Workshop Nonograms",
+   "kind": "Picture logic puzzles",
+   "price": "$6",
+   "url": "https://gresh80.gumroad.com/l/daqri",
+   "src": "brand/covers/workshop-nonograms/listing_thumbnail_600.png",
+   "img": "p-nonograms.jpg",
+   "blurb": "28 puzzles. Every grid has exactly one answer.",
+   "line": "puzzles"
+  },
+  {
+   "slug": "sampler",
+   "name": "Nonograms Sampler",
+   "kind": "Free puzzles",
+   "price": "Free",
+   "url": "https://gresh80.gumroad.com/l/bqabk",
+   "src": "brand/covers/nonogram-sampler/listing_thumbnail_600.png",
+   "img": "p-sampler.jpg",
+   "blurb": "Five free puzzles to try first.",
+   "line": "puzzles"
   }
  ],
- "coming": []
+ "coming": [],
+ "lines": [
+  {
+   "id": "plans",
+   "name": "Build Plans",
+   "blurb": "Step-by-step woodworking plans with cut lists, for a weekend in the shop."
+  },
+  {
+   "id": "art",
+   "name": "Workshop Art and Cards",
+   "blurb": "Printable wall art and cards for people who like wood and geometry."
+  },
+  {
+   "id": "maker",
+   "name": "Maker Files (3D print and CNC)",
+   "blurb": "Ready-to-use files for a 3D printer, CNC router or laser."
+  },
+  {
+   "id": "puzzles",
+   "name": "Puzzles",
+   "blurb": "Picture logic puzzles to print and solve with a pencil."
+  }
+ ]
 }
