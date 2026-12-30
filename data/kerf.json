@@ -114,6 +114,15 @@
  ],
  "interests": [
   {
+   "name": "Vintage repair parts",
+   "stage": "Shipping",
+   "tag": "",
+   "depth": 50,
+   "drive": 9,
+   "made": "Typewriter Feet Kit: 3D-printed parts for old gear that isn't made anymore",
+   "next": "Reel-to-reel tape spacers, then film camera door and latch parts"
+  },
+  {
    "name": "Mid-century woodworking plans",
    "stage": "Shipping",
    "tag": "",
@@ -148,15 +157,6 @@
    "drive": 8,
    "made": "Fractal Curves prints, Workshop Nonograms and a free sampler",
    "next": "First paid sale, then one-of-one fractal prints"
-  },
-  {
-   "name": "Replacement parts for discontinued gear",
-   "stage": "Shipping",
-   "tag": "",
-   "depth": 50,
-   "drive": 9,
-   "made": "Typewriter Feet Kit",
-   "next": "Reel-to-reel tape spacers, then film camera door and latch parts"
   },
   {
    "name": "Shop jigs and French cleats",
