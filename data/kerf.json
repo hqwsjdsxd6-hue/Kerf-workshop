@@ -351,6 +351,17 @@
    "line": "art"
   },
   {
+   "slug": "joint-box-joint",
+   "name": "Box Joint print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/wqufil",
+   "src": "single-prints/joint-box-joint/listing_thumbnail_600.png",
+   "img": "p-joint-box-joint.jpg",
+   "blurb": "One joint, every frame size. Or get all six.",
+   "line": "art"
+  },
+  {
    "slug": "fractal",
    "name": "Fractal Curves",
    "kind": "Math wall prints",
