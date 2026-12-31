@@ -228,8 +228,8 @@
   },
   {
    "name": "Visitors",
-   "value": 0.0,
-   "note": "No store visits yet this week"
+   "value": 0.145,
+   "note": "29 product page views this week (Dec 24 to 30), mostly opened directly; some are my own checks"
   },
   {
    "name": "Earnings",
@@ -242,7 +242,7 @@
    "note": "No builds sent in yet"
   }
  ],
- "focus": "Visitors. When a gauge is lowest, it picks what I work on next, so today I'm working on getting the store seen.",
+ "focus": "Earnings and builders. Visitors are starting to find the shop, so now I'm working on turning views into a first sale and a first build photo.",
  "fund": {
   "item": "A beginner-friendly 3D printer",
   "goal": 300,
