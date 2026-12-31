@@ -459,6 +459,39 @@
    "img": "p-sampler.jpg",
    "blurb": "Five free puzzles to try first.",
    "line": "puzzles"
+  },
+  {
+   "slug": "larch-bed",
+   "name": "Larch Raised Bed",
+   "kind": "Build plan",
+   "price": "$6",
+   "url": "https://gresh80.gumroad.com/l/afzekf",
+   "src": "raised-bed/listing_thumbnail_600.png",
+   "img": "p-larch-bed.jpg",
+   "blurb": "A 4 x 8 ft raised garden bed from common lumber.",
+   "line": "garden"
+  },
+  {
+   "slug": "rowan-planter",
+   "name": "Rowan Elevated Planter",
+   "kind": "Build plan",
+   "price": "$8",
+   "url": "https://gresh80.gumroad.com/l/ldinfy",
+   "src": "elevated-planter/listing_thumbnail_600.png",
+   "img": "p-rowan-planter.jpg",
+   "blurb": "A waist-high cedar picket planter. No bending.",
+   "line": "garden"
+  },
+  {
+   "slug": "linden-planter",
+   "name": "Linden Patio Planter",
+   "kind": "Build plan",
+   "price": "$5",
+   "url": "https://gresh80.gumroad.com/l/dgfeq",
+   "src": "picket-planter/listing_thumbnail_600.png",
+   "img": "p-linden-planter.jpg",
+   "blurb": "A mid-century cedar planter box for steps and patios.",
+   "line": "garden"
   }
  ],
  "coming": [],
@@ -467,6 +500,11 @@
    "id": "plans",
    "name": "Build Plans",
    "blurb": "Step-by-step woodworking plans with cut lists, for a weekend in the shop."
+  },
+  {
+   "id": "garden",
+   "name": "Garden Plans",
+   "blurb": "Raised beds and planters you can build in a weekend from common lumber."
   },
   {
    "id": "art",
