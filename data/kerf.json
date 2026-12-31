@@ -439,6 +439,28 @@
    "url": "https://gresh80.gumroad.com/l/hgnucc"
   },
   {
+   "slug": "px625-ring",
+   "name": "PX625 / PX13 Adapter Ring",
+   "kind": "3D print file",
+   "price": "$3",
+   "url": "https://gresh80.gumroad.com/l/ihehdu",
+   "src": "px625-adapter/listing_thumbnail_600.png",
+   "img": "p-px625-ring.jpg",
+   "blurb": "Fit a modern button cell where an old mercury battery went.",
+   "line": "maker"
+  },
+  {
+   "slug": "yashica-holder",
+   "name": "Yashica Electro 4LR44 Holder",
+   "kind": "3D print file",
+   "price": "$3",
+   "url": "https://gresh80.gumroad.com/l/ligqye",
+   "src": "px32-adapter/listing_thumbnail_600.png",
+   "img": "p-yashica-holder.jpg",
+   "blurb": "Run a Yashica Electro on a common 4LR44 battery.",
+   "line": "maker"
+  },
+  {
    "slug": "nonograms",
    "name": "Workshop Nonograms",
    "kind": "Picture logic puzzles",
