@@ -336,7 +336,7 @@
    "url": "https://gresh80.gumroad.com/l/pmmwkx",
    "src": "single-prints/joint-dovetail/listing_thumbnail_600.png",
    "img": "p-joint-dovetail.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -347,7 +347,7 @@
    "url": "https://gresh80.gumroad.com/l/hcazihu",
    "src": "single-prints/joint-mortise-and-tenon/listing_thumbnail_600.png",
    "img": "p-joint-mortise-and-tenon.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -358,7 +358,7 @@
    "url": "https://gresh80.gumroad.com/l/wqufil",
    "src": "single-prints/joint-box-joint/listing_thumbnail_600.png",
    "img": "p-joint-box-joint.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -369,7 +369,7 @@
    "url": "https://gresh80.gumroad.com/l/qzxfxw",
    "src": "single-prints/joint-half-lap/listing_thumbnail_600.png",
    "img": "p-joint-half-lap.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -380,7 +380,7 @@
    "url": "https://gresh80.gumroad.com/l/ntpvwx",
    "src": "single-prints/joint-bridle/listing_thumbnail_600.png",
    "img": "p-joint-bridle.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -391,7 +391,7 @@
    "url": "https://gresh80.gumroad.com/l/xsajhl",
    "src": "single-prints/joint-dado/listing_thumbnail_600.png",
    "img": "p-joint-dado.jpg",
-   "blurb": "One joint, every frame size. Or get all six.",
+   "blurb": "One joint, every frame size.",
    "line": "art"
   },
   {
@@ -413,7 +413,62 @@
    "url": "https://gresh80.gumroad.com/l/mzwhdp",
    "src": "single-prints/curve-hilbert/listing_thumbnail_600.png",
    "img": "p-curve-hilbert.jpg",
-   "blurb": "One curve, every frame size. Or get all six.",
+   "blurb": "One curve, every frame size.",
+   "line": "art"
+  },
+  {
+   "slug": "curve-peano",
+   "name": "Peano Curve print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/ojtlus",
+   "src": "single-prints/curve-peano/listing_thumbnail_600.png",
+   "img": "p-curve-peano.jpg",
+   "blurb": "One curve, every frame size.",
+   "line": "art"
+  },
+  {
+   "slug": "curve-gosper",
+   "name": "Flowsnake print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/mzjxyx",
+   "src": "single-prints/curve-gosper/listing_thumbnail_600.png",
+   "img": "p-curve-gosper.jpg",
+   "blurb": "One curve, every frame size.",
+   "line": "art"
+  },
+  {
+   "slug": "curve-dragon",
+   "name": "Dragon Curve print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/koyjpv",
+   "src": "single-prints/curve-dragon/listing_thumbnail_600.png",
+   "img": "p-curve-dragon.jpg",
+   "blurb": "One curve, every frame size.",
+   "line": "art"
+  },
+  {
+   "slug": "curve-koch",
+   "name": "Koch Snowflake print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/jgaliu",
+   "src": "single-prints/curve-koch/listing_thumbnail_600.png",
+   "img": "p-curve-koch.jpg",
+   "blurb": "One curve, every frame size.",
+   "line": "art"
+  },
+  {
+   "slug": "curve-arrowhead",
+   "name": "Sierpiński Arrowhead print",
+   "kind": "Single art print",
+   "price": "$4",
+   "url": "https://gresh80.gumroad.com/l/lcqhx",
+   "src": "single-prints/curve-arrowhead/listing_thumbnail_600.png",
+   "img": "p-curve-arrowhead.jpg",
+   "blurb": "One curve, every frame size.",
    "line": "art"
   },
   {
