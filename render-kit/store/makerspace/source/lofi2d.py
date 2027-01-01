@@ -1,6 +1,7 @@
 """Kerf's night shift: a flat, illustrated 2D lo-fi loop (60 s, seamless) drawn with PIL.
-Foreground desk (lamp, steaming mug, open sketchbook, plant), Kerf at the bench behind it drawing plans,
-fetching a board, measuring, sawing, sanding, putting it away and loading the 3D printer; snow past the window.
+Foreground desk (lamp, steaming mug, plan pad, finished plans, plant). Kerf draws a plan on the pad at the desk,
+files the sheet, then works at the back bench with his back to us (on a long step): fetches a board, measures,
+saws, sands, puts the pieces away and loads the 3D printer, then comes back to the desk; snow past the window.
 Animated on 12 fps like hand-drawn animation; output is doubled to 24 fps.
 python3 lofi2d.py <out_dir> [--frames 0,120,400] [--all]
 """
@@ -86,14 +87,31 @@ def line(d, pts, fill, width):
 # ======================================================================= layout
 BENCH_TOP = 995              # y of the bench's top surface (front edge at 1030)
 WIN = (80, 300, 470, 790)    # back-wall window
-KERF_Y = 830                 # Kerf's body centre
-KERF_W = 390
-STATIONS = dict(draw=320, crate=250, saw=520, sand=470, printer=735, home=320)
-PAPER = (330, 975, 500, 1002)
+KERF_W = 507                 # Kerf's size (same at the desk and at the bench)
+BENCH_KY = 905               # body centre when standing on the step in front of the bench
+DESK_KX, DESK_KY = 400, 1230  # body centre when sitting behind the front desk (lower half hidden by the desk)
+STEP_Y = 1118                # top of the long step along the bench
+STATIONS = dict(crate=380, saw=370, sand=430, printer=700)
 CRATE = (40, 900, 190, 1002)
 BOARD = (300, 985, 820, 1000)   # on the bench top when placed
-CUT_X = 650
+CUT_X = 690
 DESK_UP = 120
+# plan pad on the desk and the pile of finished plans (screen coordinates, desk already shifted up)
+PAD_Q = [(200, 1430), (428, 1430), (442, 1548), (186, 1548)]          # TL, TR, BR, BL
+
+
+def _stack_quad():
+    cx0 = sum(x for x, _ in PAD_Q) / 4; cy0 = sum(y for _, y in PAD_Q) / 4
+    cx1, cy1, k, a = 588, 1496, 0.92, math.radians(-5)
+    out = []
+    for x, y in PAD_Q:
+        dx, dy = (x - cx0) * k, (y - cy0) * k
+        out.append((cx1 + dx * math.cos(a) - dy * math.sin(a), cy1 + dx * math.sin(a) + dy * math.cos(a)))
+    return out
+
+
+STACK_Q = _stack_quad()
+PENCIL_REST = ((222, 1578), (350, 1560))
 PRN = (840, 760, 1030, 1000)    # printer box
 
 # ======================================================================= static layers
@@ -172,6 +190,18 @@ def draw_background():
     return down(im)
 
 
+def draw_step():
+    im = canvas(); d = ImageDraw.Draw(im)
+    # long step along the bench so Kerf can reach the top
+    for x in (40, 520, 1000):
+        rect(d, x, STEP_Y + 14, x + 38, 1400, C("6E4A2C"))
+    rect(d, 40, 1250, 1040, 1268, C("7A5433"))
+    poly(d, [(25, STEP_Y), (1055, STEP_Y), (1062, STEP_Y + 8), (18, STEP_Y + 8)], C("D4A673"))
+    rect(d, 18, STEP_Y + 8, 1062, STEP_Y + 26, WOOD_M)
+    line(d, [(18, STEP_Y + 9), (1062, STEP_Y + 9)], C("E6C08E"), 2)
+    return down(im)
+
+
 def draw_bench():
     im = canvas(); d = ImageDraw.Draw(im)
     poly(d, [(20, BENCH_TOP), (1060, BENCH_TOP), (1075, 1030), (5, 1030)], WOOD_L)
@@ -183,10 +213,6 @@ def draw_bench():
     line(d, [(5, 1031), (1075, 1031)], C("E0B888"), 3)
     for k in range(4):
         line(d, [(20, 1050 + k * 14), (1060, 1052 + k * 14)], C("94673F", 120), 1.5)
-    # plan paper
-    poly(d, [(PAPER[0], PAPER[3]), (PAPER[2], PAPER[3]), (PAPER[2] - 8, PAPER[1]), (PAPER[0] + 8, PAPER[1])], C("F4EEDF"))
-    for k in range(3):
-        line(d, [(PAPER[0] + 25, PAPER[1] + 6 + k * 6), (PAPER[2] - 30 - k * 20, PAPER[1] + 6 + k * 6)], C("6B6660"), 1.4)
     # crate with board ends sticking up (same every frame, so the loop holds)
     x0, y0, x1, y1 = CRATE
     for k in range(4):
@@ -204,6 +230,56 @@ def draw_bench():
     return down(im)
 
 
+
+# ======================================================================= the plan sheet (a planter, drawn stroke by stroke)
+def qpt(q, u, v):
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = q
+    tx, ty = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    bx, by = x3 + (x2 - x3) * u, y3 + (y2 - y3) * u
+    return tx + (bx - tx) * v, ty + (by - ty) * v
+
+
+SKETCH = [   # polylines in page units (u across, v down)
+    [(0.08, 0.13), (0.42, 0.13)], [(0.08, 0.2), (0.3, 0.2)],                       # title lines
+    [(0.2, 0.66), (0.72, 0.66), (0.7, 0.38), (0.22, 0.38), (0.2, 0.66)],           # front of the box
+    [(0.22, 0.38), (0.34, 0.27), (0.83, 0.27), (0.7, 0.38)],                       # top edge
+    [(0.72, 0.66), (0.84, 0.55), (0.83, 0.27)],                                    # side
+    [(0.21, 0.52), (0.71, 0.52)],                                                  # slat line
+    [(0.25, 0.66), (0.27, 0.82)], [(0.67, 0.66), (0.66, 0.82)], [(0.8, 0.59), (0.8, 0.74)],   # legs
+    [(0.2, 0.9), (0.72, 0.9)], [(0.2, 0.86), (0.2, 0.94)], [(0.72, 0.86), (0.72, 0.94)],      # dimension
+    [(0.88, 0.3), (0.88, 0.66)], [(0.86, 0.3), (0.9, 0.3)], [(0.86, 0.66), (0.9, 0.66)],
+]
+_SL = [sum(math.dist(a, b) for a, b in zip(pl, pl[1:])) for pl in SKETCH]
+SKETCH_LEN = sum(_SL)
+
+
+def draw_sheet(d, q, prog, paper=True):
+    """Paper with a faint grid, then the sketch drawn up to prog (0..1). Returns the pencil tip point."""
+    if paper:
+        poly(d, q, C("F8F2E4"))
+        for k in range(1, 10):
+            line(d, [qpt(q, k / 10, 0.02), qpt(q, k / 10, 0.98)], C("B8C8D8", 90), 1)
+            line(d, [qpt(q, 0.02, k / 10), qpt(q, 0.98, k / 10)], C("B8C8D8", 90), 1)
+    left = prog * SKETCH_LEN; tip = qpt(q, *SKETCH[0][0])
+    for pl, L in zip(SKETCH, _SL):
+        if left <= 0: break
+        pts = [pl[0]]; rem = left
+        for a, b in zip(pl, pl[1:]):
+            seg = math.dist(a, b)
+            if rem >= seg: pts.append(b); rem -= seg
+            else:
+                t = rem / seg; pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)); rem = 0; break
+        left -= L
+        sp = [qpt(q, u, v) for u, v in pts]
+        if len(sp) > 1: line(d, sp, C("4A4A52"), 2.2)
+        tip = sp[-1]
+    return tip
+
+
+def lerp_q(a, b, u, lift=0.0):
+    return [(lerp(x0, x1, u), lerp(y0, y1, u) - lift) for (x0, y0), (x1, y1) in zip(a, b)]
+
+
 def draw_desk():
     im = canvas(); d = ImageDraw.Draw(im)
     # desk top (seen from above, slight perspective) and front
@@ -215,20 +291,18 @@ def draw_desk():
     rect(d, -80, 1720, W + 80, 1800, C("8A5D36"))
     line(d, [(-80, 1721), (W + 80, 1721)], C("D8A874"), 4)
     rect(d, -80, 1800, W + 80, H, C("1A1622"))
-    # open sketchbook
-    bx, by = 370, 1560
-    poly(d, [(bx - 185, by + 110), (bx + 195, by + 110), (bx + 175, by - 10), (bx - 165, by - 10)], NAVY)
-    poly(d, [(bx - 175, by + 100), (bx + 5, by + 104), (bx + 5, by - 4), (bx - 155, by - 2)], C("F6F0E2"))
-    poly(d, [(bx + 5, by + 104), (bx + 185, by + 100), (bx + 165, by - 2), (bx + 5, by - 4)], C("FBF6EA"))
-    line(d, [(bx + 5, by - 4), (bx + 5, by + 104)], C("D6CDBA"), 2)
-    g = C("5E5852")   # planter sketch on the right page
-    poly(d, [(bx + 45, by + 70), (bx + 140, by + 70), (bx + 135, by + 25), (bx + 50, by + 25)], None, outline=g, width=2)
-    line(d, [(bx + 50, by + 25), (bx + 70, by + 10), (bx + 150, by + 10), (bx + 135, by + 25)], g, 2)
-    line(d, [(bx + 55, by + 70), (bx + 58, by + 90)], g, 2); line(d, [(bx + 130, by + 70), (bx + 128, by + 90)], g, 2)
-    line(d, [(bx + 48, by + 47), (bx + 137, by + 47)], g, 1.5)
-    for k in range(5):
-        line(d, [(bx - 150, by + 12 + k * 16), (bx - 40 - (k % 2) * 30, by + 12 + k * 16)], C("8C857C"), 1.5)
-    line(d, [(bx + 20, by + 125), (bx + 150, by + 92)], MUSTARD, 8); poly(d, [(bx + 150, by + 92), (bx + 166, by + 86), (bx + 150, by + 100)], C("E3B98A"))
+    # plan pad (spiral top) and the pile of finished plans
+    dq = lambda q, dx=0, dy=0: [(x + dx, y + DESK_UP + dy) for x, y in q]
+    pq = dq(PAD_Q)
+    poly(d, [(pq[0][0] - 10, pq[0][1] - 8), (pq[1][0] + 10, pq[1][1] - 8), (pq[2][0] + 12, pq[2][1] + 10), (pq[3][0] - 12, pq[3][1] + 10)], NAVY)
+    draw_sheet(d, pq, 0.0)
+    for k in range(11):
+        x = lerp(pq[0][0] + 14, pq[1][0] - 14, k / 10)
+        circle(d, x, pq[0][1] - 1, 6, None, outline=C("B9BEC2"), width=2)
+    sq = dq(STACK_Q)
+    for k, (ox, oy, col) in enumerate(((-9, 7, C("E4DCC9")), (6, 4, C("EDE5D3")), (-3, 2, C("F2EBDC")))):
+        poly(d, [(x + ox, y + oy) for x, y in sq], col)
+    draw_sheet(d, sq, 1.0)
     # desk lamp on the left
     lx = 120
     poly(d, [(lx - 70, 1585), (lx + 70, 1585), (lx + 55, 1560), (lx - 55, 1560)], NAVY)
@@ -250,9 +324,9 @@ def draw_desk():
         a = -1.3 + k * 0.33; L = rnd.uniform(80, 130)
         tip = (qx + L * math.sin(a), 1500 - L * math.cos(a))
         poly(d, [(qx - 6, 1502), tip, (qx + 6, 1502)], C("5E8F45") if k % 2 else C("77A455"))
-    rect(d, 640, 1480, 700, 1580, ORANGE, r=8)
+    rect(d, 708, 1480, 760, 1580, ORANGE, r=8)
     for k, col in enumerate((MUSTARD, NAVY, MUSTARD)):
-        line(d, [(650 + k * 18, 1485), (646 + k * 20, 1400 + k * 8)], col, 7)
+        line(d, [(717 + k * 16, 1485), (714 + k * 17, 1400 + k * 8)], col, 7)
     return down(im)
 
 
@@ -271,124 +345,225 @@ KERF_IMG = Image.open(os.path.join(BRAND, "logo", "kerf-mark-1024.png")).convert
 KS = KERF_W / 1024.0
 
 
-def kerf_body(blink, tilt, squash):
+def _make_back():
+    """Kerf from behind: the mark mirrored, the face painted over with spines and a few shavings."""
+    im = KERF_IMG.transpose(Image.FLIP_LEFT_RIGHT).copy()
+    a = np.array(im).astype(int)
+    yy, xx = np.mgrid[0:1024, 0:1024]
+    face = (((xx - 511.5) / 292) ** 2 + ((yy - 668) / 240) ** 2 <= 1.0) & (a[..., 3] > 0)
+    a[face, 0], a[face, 1], a[face, 2] = 123, 74, 46
+    im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(5)
+    for row in range(6):                           # rows of darker spine ticks, pointing down and out
+        y = 430 + row * 72
+        for k in range(9 - abs(row - 2)):
+            x = 512 + (k - (8 - abs(row - 2)) / 2) * 78 + (row % 2) * 30 + rnd.uniform(-8, 8)
+            if ((x - 511.5) / 300) ** 2 + ((y - 640) / 260) ** 2 > 1: continue
+            sgn = 1 if x > 512 else -1
+            d.polygon([(x - 15, y - 14), (x + 15, y - 14), (x + sgn * 8, y + 26)], fill=(106, 63, 38, 255))
+    for x, y, r in ((380, 560, 26), (640, 700, 24), (520, 800, 22)):   # wood-shaving curls
+        d.arc([x - r, y - r, x + r, y + r], 30, 320, fill=(217, 119, 58, 255), width=14)
+    return im
+
+
+KERF_BACK = _make_back()
+
+
+def kerf_body(blink, tilt, squash, back=False, sx=1.0):
     w = int(KERF_W * S); h = int(KERF_W * S * (1 + squash))
-    im = KERF_IMG.resize((w, h), Image.LANCZOS)
-    if blink:
+    im = (KERF_BACK if back else KERF_IMG).resize((w, h), Image.LANCZOS)
+    if blink and not back:
         d = ImageDraw.Draw(im)
         for ex in (426, 616):       # eye centres in the 1024 mark
             cx, cy, r = ex * w / 1024, 616 * h / 1024, 44 * w / 1024
             d.ellipse([cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3], fill=C("E5D8C4"))
-            d.arc([cx - r, cy - r * 0.6, cx + r, cy + r * 0.9], 20, 160, fill=C("1F3B4D"), width=int(7 * S))
+            d.arc([cx - r, cy - r * 0.6, cx + r, cy + r * 0.9], 20, 160, fill=C("1F3B4D"), width=int(9 * S))
+    if sx < 0.999:
+        im = im.resize((max(2, int(w * sx)), h), Image.LANCZOS)
     if tilt:
         im = im.rotate(tilt, resample=Image.BICUBIC, expand=True)
     return im
 
 
-def shoulder(kx, ky, side):
+def shoulder(kx, ky, side, back=False):
+    if back: return (kx + side * KERF_W * 0.36, ky - KERF_W * 0.02)
     return (kx + side * KERF_W * 0.34, ky + KERF_W * 0.24)
 
 
-def arm_to(d, sh, target, reach=118):
+AK = KERF_W / 390.0     # arms and tools grow with Kerf
+
+
+def arm_to(d, sh, target, reach=200):
     """Draw a stubby arm from the shoulder toward the target, length clamped. Returns the paw centre."""
     dx, dy = target[0] - sh[0], target[1] - sh[1]; L = math.hypot(dx, dy) or 1
     k = min(1.0, reach / L); paw = (sh[0] + dx * k, sh[1] + dy * k)
-    line(d, [sh, paw], WALNUT_D, 30)
-    circle(d, paw[0], paw[1], 21, C("6B4127"))
-    circle(d, paw[0] - 5, paw[1] - 6, 7, C("8A5A3A"))
+    line(d, [sh, paw], WALNUT_D, 30 * AK)
+    circle(d, paw[0], paw[1], 21 * AK, C("6B4127"))
+    circle(d, paw[0] - 5 * AK, paw[1] - 6 * AK, 7 * AK, C("8A5A3A"))
     return paw
 
 
-def tool_sprite(d, name, paw, ang):
+def tool_sprite(d, name, paw, ang, k=AK):
     ca, sa = math.cos(ang), math.sin(ang)
-    R = lambda x, y: (paw[0] + x * ca - y * sa, paw[1] + x * sa + y * ca)
+    R = lambda x, y: (paw[0] + k * (x * ca - y * sa), paw[1] + k * (x * sa + y * ca))
     if name == "pencil":
-        line(d, [R(0, -10), R(0, 60)], MUSTARD, 8); poly(d, [R(-4, 60), R(4, 60), R(0, 74)], C("E3B98A"))
+        line(d, [R(0, -10), R(0, 60)], MUSTARD, 8 * k); poly(d, [R(-4, 60), R(4, 60), R(0, 74)], C("E3B98A"))
+        circle(d, *R(0, 74), 2 * k, C("3A3A3A"))
     elif name == "saw":
         poly(d, [R(-10, 8), R(-10, 110), R(14, 104), R(14, 8)], C("C9D2D7"))
-        for k in range(8): poly(d, [R(-10, 16 + k * 12), R(-16, 22 + k * 12), R(-10, 28 + k * 12)], C("AEB8BE"))
-        rect(d, R(-20, -26)[0] - 1, R(-20, -26)[1] - 1, R(-20, -26)[0] + 1, R(-20, -26)[1] + 1, WOOD_L)
-        circle(d, paw[0], paw[1], 24, WOOD_L); circle(d, paw[0], paw[1], 21, C("6B4127"))
+        for j in range(8): poly(d, [R(14, 16 + j * 12), R(20, 22 + j * 12), R(14, 28 + j * 12)], C("AEB8BE"))
+        circle(d, paw[0], paw[1], 24 * k, WOOD_L); circle(d, paw[0], paw[1], 21 * k, C("6B4127"))
     elif name == "sander":
         poly(d, [R(-34, 14), R(34, 14), R(34, 34), R(-34, 34)], NAVY); poly(d, [R(-34, 34), R(34, 34), R(34, 39), R(-34, 39)], C("C9A46A"))
-        circle(d, paw[0], paw[1], 21, C("6B4127"))
+        circle(d, paw[0], paw[1], 21 * k, C("6B4127"))
+
+
+def pencil_paw(tip, ang, k=AK):
+    """Paw position so that the pencil's point lands on tip."""
+    return (tip[0] + 74 * k * math.sin(ang), tip[1] - 74 * k * math.cos(ang))
 
 
 # ======================================================================= the routine (in 12 fps frames)
 # each segment: (start, end, function(u) -> pose dict)
+DRAW_A, DRAW_B = 14, 136
+THINK = ((50, 64), (100, 112))
+DRAW_FRAMES = [g for g in range(DRAW_A, DRAW_B) if not any(a <= g < b for a, b in THINK)]
+
+
+def sketch_prog(f):
+    if f < DRAW_A: return 0.0
+    n = sum(1 for g in DRAW_FRAMES if g < f)
+    return min(1.0, n / len(DRAW_FRAMES))
+
+
 def pose_at(f):
-    P = dict(x=STATIONS["home"], hop=0.0, tilt=0.0, L=None, R=None, tool=None, board=None, pieces=None, tape=0.0, mark=False,
-             spool=0.0, led=0.0)
-    def hop(a, b, xa, xb, u_f):
-        u = (u_f - a) / (b - a); n = max(1, round(abs(xb - xa) / 90))
-        P["x"] = lerp(xa, xb, ease(u)); P["hop"] = 16 * abs(math.sin(math.pi * u * n))
-    ky = KERF_Y
-    # A. draw plans 12-150
-    if 12 <= f < 150:
-        u = f - 12
-        P["tool"] = "pencil"
-        think = (40 <= u < 58) or (100 <= u < 118)
-        if think:
-            P["tilt"] = 6 * math.sin(math.pi * ((u - 40 if u < 60 else u - 100) / 18)); P["R"] = (PAPER[0] + 90, PAPER[1] - 20)
+    """Everything that moves, for drawing f (0..719). At f=0 and after f=716 Kerf sits at the desk, pencil down."""
+    P = dict(x=DESK_KX, y=DESK_KY, back=False, sx=1.0, hop=0.0, tilt=0.0, L=None, R=None, tool=None, tool_ang=0.0,
+             arms="desk", board=None, pieces=None, tape=0.0, mark=False, spool=0.0, led=0.0,
+             sketch=0.0, sheet=None, pencil="rest")
+    pad_c = (sum(x for x, _ in PAD_Q) / 4, sum(y for _, y in PAD_Q) / 4)
+    DL, DR = (pad_c[0] - 60, pad_c[1] + 30), (PAD_Q[2][0] + 10, PAD_Q[2][1] - 30)    # paws resting on the desk
+
+    def hop(a, b, xa, xb, ya, yb, u_f, h=16):
+        u = (u_f - a) / (b - a); n = max(1, round(math.hypot(xb - xa, yb - ya) / 90))
+        P["x"] = lerp(xa, xb, ease(u)); P["y"] = lerp(ya, yb, ease(u)); P["hop"] = h * abs(math.sin(math.pi * u * n))
+
+    def turn(a, b, u_f, to_back):
+        u = (u_f - a) / (b - a)
+        P["sx"] = max(0.08, abs(math.cos(math.pi * u)))
+        P["back"] = (u >= 0.5) == to_back
+        P["arms"] = None
+
+    ky = BENCH_KY
+    PANG = -0.35                                  # pencil lean at the desk
+    # A. desk: pick up the pencil, draw the plan, put the pencil down, file the sheet (0-160)
+    if f < 160:
+        P["sketch"] = sketch_prog(f)
+        if 8 <= f < 14:
+            u = (f - 8) / 6
+            P["L"] = (lerp(DL[0], PENCIL_REST[0][0] + 50, ease(min(1, u * 2))), lerp(DL[1], PENCIL_REST[0][1] - 20, ease(min(1, u * 2))))
+            if f >= 11: P["pencil"] = "held"; P["tool"] = "pencil"; P["tool_ang"] = PANG
+        elif DRAW_A <= f < DRAW_B:
+            P["pencil"] = "held"; P["tool"] = "pencil"; P["tool_ang"] = PANG
+            q = PAD_Q
+            tip = draw_sheet(ImageDraw.Draw(Image.new("RGBA", (1, 1))), q, P["sketch"], paper=False)
+            think = [(a, b) for a, b in THINK if a <= f < b]
+            if think:
+                a, b = think[0]; w = math.sin(math.pi * (f - a) / (b - a))
+                P["tilt"] = 7 * w; tip = (tip[0] + 10 * w, tip[1] - 40 * w)
+            else:
+                tip = (tip[0] + 1.5 * math.sin(f * 2.3), tip[1] + 1.5 * math.cos(f * 1.7))
+            P["L"] = pencil_paw(tip, PANG)
+        elif DRAW_B <= f < 142:
+            u = (f - DRAW_B) / 6
+            P["L"] = (PENCIL_REST[0][0] + 50, PENCIL_REST[0][1] - 20)
+            if f < 139: P["pencil"] = "held"; P["tool"] = "pencil"; P["tool_ang"] = PANG
+        elif f >= 142:
+            # tear the finished sheet off and lay it on the pile
+            if f < 146:
+                P["R"] = (PAD_Q[1][0] - 10, PAD_Q[1][1] + 12)
+            else:
+                u = ease((f - 146) / 14); P["sheet"] = u; P["sketch"] = None
+                q = lerp_q(PAD_Q, STACK_Q, u, 60 * math.sin(math.pi * u))
+                P["R"] = (q[1][0] - 10, q[1][1] + 12)
+            if f >= 159: P["sheet"] = None
+    # B. turn round and hop back to the crate on the step (160-196)
+    elif f < 168: turn(160, 168, f, True); P["sketch"] = None
+    elif f < 196:
+        hop(168, 196, DESK_KX, STATIONS["crate"], DESK_KY, ky, f, 30); P["back"] = True; P["arms"] = "back"; P["sketch"] = None
+    # C. lift a board from the crate, carry it overhead, lay it on the bench (196-250)
+    elif f < 250:
+        P["back"] = True; P["arms"] = "back"; P["sketch"] = None; P["y"] = ky
+        if f < 216:
+            P["x"] = STATIONS["crate"]; u = (f - 196) / 20
+            P["L"] = (CRATE[0] + 100, CRATE[1] - 30 - 100 * ease(u)); P["board"] = ("lift", u)
+        elif f < 236:
+            hop(216, 236, STATIONS["crate"], STATIONS["saw"], ky, ky, f, 10)
+            P["L"] = (P["x"] - 240, ky - 200); P["R"] = (P["x"] + 240, ky - 200); P["board"] = ("carry", P["x"], ky - P["hop"])
         else:
-            P["R"] = (PAPER[0] + 50 + 60 * (u % 26) / 26 + 8 * math.sin(u * 1.3), PAPER[1] + 4 + 5 * math.sin(u * 2.1))
-        P["L"] = (PAPER[0] + 20, PAPER[1] + 8)
-    # B. fetch a board from the crate 150-270
-    elif 150 <= f < 175: hop(150, 175, STATIONS["home"], STATIONS["crate"], f)
-    elif 175 <= f < 200:
-        P["x"] = STATIONS["crate"]; u = (f - 175) / 25
-        P["L"] = P["R"] = (CRATE[0] + 80, CRATE[1] - 60 - 90 * ease(u))
-        P["L"] = (CRATE[0] + 60, P["L"][1]); P["R"] = (CRATE[0] + 110, P["R"][1])
-        P["board"] = ("lift", u)
-    elif 200 <= f < 235:
-        hop(200, 235, STATIONS["crate"], STATIONS["saw"], f)
-        P["L"] = (P["x"] - 90, ky - 170); P["R"] = (P["x"] + 90, ky - 170); P["board"] = ("carry", P["x"])
-    elif 235 <= f < 250:
-        P["x"] = STATIONS["saw"]; u = (f - 235) / 15
-        P["board"] = ("drop", u); P["L"] = (BOARD[0] + 60, lerp(ky - 170, BOARD[1] - 10, ease(u))); P["R"] = (BOARD[2] - 80, lerp(ky - 170, BOARD[1] - 10, ease(u)))
-    # C. measure and mark 250-330
-    elif 250 <= f < 330:
-        P["x"] = STATIONS["saw"]; P["board"] = ("on", 0); u = f - 250
+            P["x"] = STATIONS["saw"]; u = (f - 236) / 14
+            yb = lerp(ky - 205, BOARD[1], ease(u))
+            P["board"] = ("drop", u, ky); P["L"] = (P["x"] - 245, yb + 5); P["R"] = (P["x"] + 250, yb + 5)
+    # D. measure and mark (250-330)
+    elif f < 330:
+        P.update(back=True, arms="back", sketch=None, y=ky, x=STATIONS["saw"], board=("on", 0)); u = f - 250
         P["tape"] = ease(min(1, u / 25)) if u < 60 else ease(max(0, 1 - (u - 60) / 12))
-        P["L"] = (BOARD[0] + 20 + (CUT_X - BOARD[0] - 40) * P["tape"], BOARD[1] + 2)
-        if u >= 28:
-            P["tool"] = "pencil"; P["R"] = (CUT_X + 4 * math.sin(u), BOARD[1] - 30 + (6 if u % 8 < 4 else 0)); P["mark"] = u >= 36
+        P["L"] = (P["x"] + 120, BOARD[1] - 10)
+        P["R"] = (BOARD[0] + (CUT_X + 20 - BOARD[0]) * P["tape"], BOARD[1] - 8)
+        if 28 <= u < 60:
+            P["tool"] = "pencil"; P["tool_ang"] = 0.3
+            P["R"] = pencil_paw((CUT_X + 2 * math.sin(u), BOARD[1] - (4 if u % 8 < 4 else 0)), 0.3); P["mark"] = u >= 36
         if u >= 60: P["mark"] = True
-    # D. saw 330-440
-    elif 330 <= f < 440:
-        P["x"] = STATIONS["saw"]; P["board"] = ("on", 0); P["mark"] = True; P["tool"] = "saw"
-        u = f - 330; stroke = math.sin(u / 11 * TAU)
-        P["R"] = (CUT_X - 6 + 18 * stroke, BOARD[1] - 26 + 8 * stroke); P["L"] = (BOARD[0] + 110, BOARD[1] + 2); P["saw_a"] = 0.35 + 0.08 * stroke
+    # E. saw (330-440)
+    elif f < 440:
+        P.update(back=True, arms="back", sketch=None, y=ky, x=STATIONS["saw"], board=("on", 0), mark=True, tool="saw")
+        u = f - 330; stroke = math.sin(u / 11 * TAU); ang = -0.55 + 0.06 * stroke
+        P["tool_ang"] = ang
+        t = 62 + 22 * stroke                              # how far down the blade the cut sits
+        P["R"] = (CUT_X - AK * (t * math.sin(-ang)) , BOARD[1] - 2 - AK * t * math.cos(ang))
+        P["L"] = (P["x"] + 130, BOARD[1] - 10)
         P["hop"] = -3 * (1 + stroke)
         if u > 100: P["board"] = ("cut", min(1, (u - 100) / 8))
-    # E. sand 440-535
-    elif 440 <= f < 535:
-        if f < 450: hop(440, 450, STATIONS["saw"], STATIONS["sand"], f)
+    # F. sand the short piece (440-535)
+    elif f < 535:
+        P.update(back=True, arms="back", sketch=None, y=ky, board=("cut", 1))
+        if f < 450: hop(440, 450, STATIONS["saw"], STATIONS["sand"], ky, ky, f)
         else: P["x"] = STATIONS["sand"]
-        P["board"] = ("cut", 1); u = f - 440; P["tool"] = "sander" if f >= 450 else None
-        if f >= 450: P["R"] = (CUT_X - 70 + 45 * math.sin(u / 14 * TAU), BOARD[1] - 40)
-        P["L"] = (BOARD[0] + 70, BOARD[1] + 2)
-    # F. put the pieces away 535-590
-    elif 535 <= f < 590:
-        u = (f - 535) / 55
-        if f < 555: P["x"] = STATIONS["sand"]; P["L"] = (BOARD[0] + 100, BOARD[1] - 20); P["R"] = (CUT_X + 60, BOARD[1] - 20)
-        else: hop(555, 590, STATIONS["sand"], STATIONS["crate"] + 30, f); P["L"] = (P["x"] - 80, ky - 165); P["R"] = (P["x"] + 80, ky - 165)
-        P["pieces"] = ("away", u)
-    # G. printer 590-690
-    elif 590 <= f < 690:
-        if f < 620: hop(590, 620, STATIONS["crate"] + 30, STATIONS["printer"], f)
+        u = f - 440
+        if f >= 450:
+            P["tool"] = "sander"; P["R"] = (CUT_X + 70 + 28 * math.sin(u / 14 * TAU), BOARD[1] - 40 * AK)
+        P["L"] = (P["x"] + 120, BOARD[1] - 10)
+    # G. put the pieces away in the crate (535-590)
+    elif f < 590:
+        P.update(back=True, arms="back", sketch=None, y=ky); u = (f - 535) / 55
+        if f < 555:
+            P["x"] = STATIONS["sand"]; P["L"] = (P["x"] - 240, BOARD[1] - 20); P["R"] = (P["x"] + 250, BOARD[1] - 20)
         else:
-            P["x"] = STATIONS["printer"]; u = f - 620
+            hop(555, 590, STATIONS["sand"], STATIONS["crate"], ky, ky, f)
+            P["L"] = (P["x"] - 240, ky - 60); P["R"] = (P["x"] + 240, ky - 60)
+        P["pieces"] = ("away", u)
+    # H. the 3D printer (590-690)
+    elif f < 690:
+        P.update(back=True, arms="back", sketch=None, y=ky)
+        if f < 615: hop(590, 615, STATIONS["crate"], STATIONS["printer"], ky, ky, f)
+        else:
+            P["x"] = STATIONS["printer"]; u = f - 615
             sp = (PRN[0] + 95, PRN[1] - 40)
             if u < 30:
                 P["spool"] = ease(min(1, u / 10)) if u < 20 else ease(1 - (u - 20) / 10)
-                P["R"] = (sp[0] - 10, sp[1] - 60 * P["spool"] + 20); P["L"] = (PRN[0] + 10, PRN[1] + 60)
+                P["R"] = (sp[0] - 5, sp[1] - 60 * P["spool"] + 25)
             elif u < 45:
                 P["R"] = (PRN[0] + 150, PRN[3] - 18); P["led"] = 1.0 if u > 38 else 0.0
             else:
                 P["led"] = 1.0 if u < 62 else max(0.0, 1 - (u - 62) / 8); P["tilt"] = -6 * math.sin(math.pi * min(1, (u - 45) / 25))
-    # H. home 690-715, idle to 720
-    elif 690 <= f < 715: hop(690, 715, STATIONS["printer"], STATIONS["home"], f)
+    # I. turn round and hop back to the desk (690-716), settle (716-720)
+    elif f < 696:
+        P.update(x=STATIONS["printer"], y=ky, sketch=0.0); turn(690, 696, f, False)
+    elif f < 716:
+        hop(696, 716, STATIONS["printer"], DESK_KX, ky, DESK_KY, f, 30); P["arms"] = None; P["sketch"] = 0.0
+    if P["arms"] == "desk":
+        P["L"] = P["L"] or DL; P["R"] = P["R"] or DR
     return P
 
 
@@ -398,9 +573,9 @@ def board_rect(P):
     if b[0] == "lift":
         u = b[1]; return ("tilt", (CRATE[0] + 95, CRATE[1] - 40 - 110 * ease(u)), 80 * (1 - u))
     if b[0] == "carry":
-        return ("flat", (b[1] - 260, KERF_Y - 210, b[1] + 260, KERF_Y - 195))
+        return ("flat", (b[1] - 260, b[2] - 212, b[1] + 260, b[2] - 197))
     if b[0] == "drop":
-        u = ease(b[1]); y0 = lerp(KERF_Y - 210, BOARD[1], u); return ("flat", (BOARD[0], y0, BOARD[2], y0 + 15))
+        u = ease(b[1]); y0 = lerp(b[2] - 212, BOARD[1], u); return ("flat", (BOARD[0], y0, BOARD[2], y0 + 15))
     return ("flat", BOARD)
 
 
@@ -410,7 +585,7 @@ DUST = []
 for k in range(36):       # sawing
     t0 = rng.uniform(335, 430); DUST.append((t0, CUT_X + rng.uniform(-6, 6), BOARD[1], rng.uniform(-40, 40), rng.uniform(-60, -10)))
 for k in range(16):       # sanding
-    t0 = rng.uniform(452, 528); DUST.append((t0, CUT_X - 70 + rng.uniform(-40, 40), BOARD[1] - 10, rng.uniform(-30, 30), rng.uniform(-40, -5)))
+    t0 = rng.uniform(452, 528); DUST.append((t0, CUT_X + 70 + rng.uniform(-40, 40), BOARD[1] - 10, rng.uniform(-30, 30), rng.uniform(-40, -5)))
 
 
 def draw_dust(d, f):
@@ -459,7 +634,7 @@ def glow_layers(f):
 
 
 # ======================================================================= compose one frame
-BG = draw_background(); BENCH = draw_bench(); WFRAME = draw_window_frame()
+BG = draw_background(); BENCH = draw_bench(); WFRAME = draw_window_frame(); STEP = draw_step()
 _desk = draw_desk(); DESK = Image.new("RGBA", (W, H), (0, 0, 0, 0)); DESK.alpha_composite(_desk, (0, -DESK_UP))
 ImageDraw.Draw(DESK).rectangle([0, H - DESK_UP - 2, W, H], fill=C("1A1622"))
 VIG = Image.new("RGBA", (W, H))
@@ -470,27 +645,34 @@ VIG = Image.fromarray(np.dstack([np.zeros_like(va)] * 3 + [va]), "RGBA")
 GRAIN = [Image.fromarray(np.dstack([np.full((H, W), 128, np.uint8)] * 3 + [(np.random.default_rng(s).random((H, W)) * 18).astype(np.uint8)]), "RGBA") for s in range(4)]
 
 
+def draw_feet(d, kx, ky):
+    for side in (-1, 1):
+        x = kx + side * KERF_W * 0.13; y = ky + KERF_W * 0.37
+        d.ellipse([(x - KERF_W * 0.085) * S, (y - KERF_W * 0.036) * S, (x + KERF_W * 0.085) * S, (y + KERF_W * 0.036) * S], fill=WALNUT_D)
+
+
+def draw_arms(d, P, kx, ky, back):
+    sL, sR = shoulder(kx, ky, -1, back), shoulder(kx, ky, 1, back)
+    if back: restL, restR = (kx - 90, ky + 60), (kx + 90, ky + 60)        # hidden behind him
+    else: restL, restR = (sL[0] + 20, sL[1] + 110), (sR[0] - 20, sR[1] + 110)
+    pawL = arm_to(d, sL, P["L"] or restL)
+    pawR = arm_to(d, sR, P["R"] or restR)
+    if P["tool"]:
+        pencil_in_left = (not back)
+        paw = pawL if (P["tool"] == "pencil" and pencil_in_left) else pawR
+        tool_sprite(d, P["tool"], paw, P["tool_ang"])
+
+
 def frame(f):
     P = pose_at(f)
     im = BG.copy()
     lay = canvas(); d = ImageDraw.Draw(lay)
     draw_snow(d, f)
     im.alpha_composite(down(lay)); im.alpha_composite(WFRAME)
-    # Kerf's body, behind the bench
-    blink = any(0 <= f - b < 2 for b in range(40, N - 10, 53))
-    squash = 0.012 * per(f, 20)
-    body = kerf_body(blink, P["tilt"], squash)
-    kx, ky = P["x"], KERF_Y - P["hop"]
-    bl = down(body); im.alpha_composite(bl, (int(kx - bl.width / 2), int(ky - bl.height / 2)))
-    # board being carried above the head goes in front of the body
-    lay = canvas(); d = ImageDraw.Draw(lay)
-    br = board_rect(P)
-    if br and br[0] == "flat" and br[1][1] < BENCH_TOP - 30:
-        x0, y0, x1, y1 = br[1]; rect(d, x0, y0, x1, y1, C("D19A6A"), r=2, outline=C("94573A"), width=2)
-    im.alpha_composite(down(lay))
     im.alpha_composite(BENCH)
     # props on the bench that change
     lay = canvas(); d = ImageDraw.Draw(lay)
+    br = board_rect(P)
     if br and br[0] == "tilt":
         (cx, cy), ang = br[1], br[2]
         a = math.radians(ang); hx, hy = 130 * math.cos(a), 130 * math.sin(a)
@@ -513,7 +695,7 @@ def frame(f):
             if u < 0.97: rect(d, cx - half, cy - 7, cx + half, cy + 7, C("D19A6A"), r=2, outline=C("94573A"), width=2)
     if P["tape"] > 0:
         rect(d, BOARD[0] - 26, BOARD[1] - 6, BOARD[0] - 2, BOARD[1] + 18, MUSTARD, r=5)
-        rect(d, BOARD[0], BOARD[1] - 3, BOARD[0] + (CUT_X - BOARD[0]) * P["tape"], BOARD[1] + 3, C("F2D06B"))
+        rect(d, BOARD[0], BOARD[1] - 3, BOARD[0] + (CUT_X + 20 - BOARD[0]) * P["tape"], BOARD[1] + 3, C("F2D06B"))
     # printer head (always working), spool, LED
     hx = PRN[0] + 95 + 45 * per(f, 60)
     rect(d, PRN[0] + 20, PRN[1] + 60, PRN[2] - 20, PRN[1] + 70, C("2E2F31"))
@@ -522,17 +704,43 @@ def frame(f):
     circle(d, PRN[0] + 95, sp_y, 34, ORANGE); circle(d, PRN[0] + 95, sp_y, 11, C("2E2F31"))
     led_on = P["led"] > 0.5 and (f % 6 < 4)
     circle(d, PRN[0] + 150, PRN[3] - 15, 5, C("66AAFF") if led_on else C("33475E"))
-    # arms and tools
-    sL, sR = shoulder(kx, ky, -1), shoulder(kx, ky, 1)
-    tL = P["L"] or (sL[0] - 30, sL[1] + 110); tR = P["R"] or (sR[0] + 30, sR[1] + 110)
-    arm_to(d, sL, tL)
-    pawR = arm_to(d, sR, tR)
-    if P["tool"]:
-        ang = {"pencil": 0.45, "saw": P.get("saw_a", 0.35), "sander": 0.0}[P["tool"]]
-        tool_sprite(d, P["tool"], pawR, ang)
+    im.alpha_composite(down(lay))
+    im.alpha_composite(STEP)
+    # Kerf
+    kx, ky = P["x"], P["y"] - P["hop"]
+    back = P["back"]
+    lay = canvas(); d = ImageDraw.Draw(lay)
+    draw_feet(d, kx, ky)
+    if back and P["arms"]:
+        draw_arms(d, P, kx, ky, True)
+    if br and br[0] == "flat" and br[1][1] < BENCH_TOP - 30:        # board held up in front of him
+        x0, y0, x1, y1 = br[1]; rect(d, x0, y0, x1, y1, C("D19A6A"), r=2, outline=C("94573A"), width=2)
+    im.alpha_composite(down(lay))
+    blink = any(0 <= f - b < 2 for b in range(40, N - 10, 53))
+    squash = 0.012 * per(f, 20)
+    body = kerf_body(blink, P["tilt"], squash, back, P["sx"])
+    bl = down(body); im.alpha_composite(bl, (int(kx - bl.width / 2), int(ky - bl.height / 2)))
+    lay = canvas(); d = ImageDraw.Draw(lay)
     draw_dust(d, f)
     im.alpha_composite(down(lay))
     im.alpha_composite(DESK)
+    # the desk: plan in progress, the sheet being filed, the pencil, Kerf's paws
+    lay = canvas(); d = ImageDraw.Draw(lay)
+    if P["sketch"]:
+        draw_sheet(d, PAD_Q, P["sketch"], paper=False)
+    if P["sheet"] is not None:
+        u = P["sheet"]; q = lerp_q(PAD_Q, STACK_Q, u, 60 * math.sin(math.pi * u))
+        poly(d, [(x + 6, y + 8 + 40 * math.sin(math.pi * u)) for x, y in q], C("000000", 50))
+        draw_sheet(d, q, 1.0)
+    if P["pencil"] == "rest":
+        (x0, y0), (x1, y1) = PENCIL_REST
+        line(d, [(x0, y0), (x1, y1)], MUSTARD, 9)
+        ux, uy = (x1 - x0) / math.dist((x0, y0), (x1, y1)), (y1 - y0) / math.dist((x0, y0), (x1, y1))
+        poly(d, [(x1 - uy * 5, y1 + ux * 5), (x1 + uy * 5, y1 - ux * 5), (x1 + ux * 18, y1 + uy * 18)], C("E3B98A"))
+        circle(d, x1 + ux * 18, y1 + uy * 18, 2.5, C("3A3A3A"))
+    if not back and P["arms"] == "desk":
+        draw_arms(d, P, kx, ky, False)
+    im.alpha_composite(down(lay))
     lay = canvas(); d = ImageDraw.Draw(lay); draw_steam(d, f)
     im.alpha_composite(down(lay).filter(ImageFilter.GaussianBlur(2)))
     im.alpha_composite(glow_layers(f))
