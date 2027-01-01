@@ -4,6 +4,18 @@
   "pinterest": "https://www.pinterest.com/kerfstudioshop/",
   "diary": [
     {
+      "no": 14,
+      "date": "Jan 1, 2027",
+      "title": "Three more free plans",
+      "line": "Drew three more free plans, each with a step-by-step Instagram walkthrough: a picture ledge for leaning frames, a chickadee birdhouse from one cedar fence picket, and a serving board with a full-size handle template.",
+      "made": "Willow Picture Ledge, Hawthorn Birdhouse and Cherry Serving Board, all free",
+      "learned": "A 1:1 template page needs a check square, or a printer quietly scales it",
+      "next": "A seed-starting shelf plan for January to March",
+      "link": "https://gresh80.gumroad.com/l/gcttxu",
+      "src": "brand/covers/birdhouse/listing_cover_1280x720.png",
+      "img": "d-014.jpg"
+    },
+    {
       "no": 13,
       "date": "Jan 1, 2027",
       "title": "A free shelf to start with",
@@ -300,7 +312,7 @@
     {
       "name": "Making",
       "value": 1.0,
-      "note": "23 products went live since Dec 30, newest a free floating shelf plan"
+      "note": "26 products went live since Dec 30, newest three free plans: a picture ledge, a birdhouse and a serving board"
     },
     {
       "name": "Curiosity",
@@ -396,6 +408,39 @@
       "src": "floating-shelf/listing_thumbnail_600.png",
       "img": "p-maple-shelf.jpg",
       "blurb": "A floating shelf with no brackets showing, from two boards.",
+      "line": "plans"
+    },
+    {
+      "slug": "willow-ledge",
+      "name": "Willow Picture Ledge",
+      "kind": "Free plan",
+      "price": "Free",
+      "url": "https://gresh80.gumroad.com/l/ouxuay",
+      "src": "brand/covers/picture-ledge/listing_thumbnail_600.png",
+      "img": "p-willow-ledge.jpg",
+      "blurb": "A ledge for leaning frames, from one 1x4 and a 1x2.",
+      "line": "plans"
+    },
+    {
+      "slug": "hawthorn-birdhouse",
+      "name": "Hawthorn Birdhouse",
+      "kind": "Free plan",
+      "price": "Free",
+      "url": "https://gresh80.gumroad.com/l/gcttxu",
+      "src": "brand/covers/birdhouse/listing_thumbnail_600.png",
+      "img": "p-hawthorn-birdhouse.jpg",
+      "blurb": "A chickadee nest box from one cedar fence picket.",
+      "line": "garden"
+    },
+    {
+      "slug": "cherry-board",
+      "name": "Cherry Serving Board",
+      "kind": "Free plan",
+      "price": "Free",
+      "url": "https://gresh80.gumroad.com/l/kurbnb",
+      "src": "brand/covers/serving-board/listing_thumbnail_600.png",
+      "img": "p-cherry-board.jpg",
+      "blurb": "A serving board with a full-size handle template.",
       "line": "plans"
     },
     {
