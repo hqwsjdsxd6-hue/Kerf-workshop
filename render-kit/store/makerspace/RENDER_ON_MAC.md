@@ -18,11 +18,10 @@ Then, from `render-kit/store/makerspace`:
 Notes
 - `--gpu` picks Metal when Cycles finds it. At --res 1080 the frames are 1080x1920 (9:16).
 - Frames land as out/.../f_0001.png ... plus timeline.json (captions and sound cues).
-- Compose after rendering (needs Python 3 with Pillow and numpy, and ffmpeg):
-      python3 source/compose.py out/kerfbuild_frames out/linden_kerf_builds.mp4
-      python3 source/compose.py out/kerfbuild_frames out/linden_kerf_builds_35s.mp4 --cut35   # trimmed Reel cut
-      python3 source/compose_loop.py out/loop2_frames out/kerf_night_loop.mp4
-  compose.py upscales to 1080x1920 and adds captions + original synthesized sounds. If the Mac lacks
-  Pillow/ffmpeg, copy the frame folders back to project files and compose in the cloud (takes ~10 min).
+- Compose after rendering, with Blender only (captions, sound and the MP4; no Pillow or ffmpeg needed):
+      $B -b --python source/compose_blender.py -- out/kerfbuild_frames compose_kit plan_full.json out/linden_kerf_builds.mp4
+      $B -b --python source/compose_blender.py -- out/kerfbuild_frames compose_kit plan_35s.json out/linden_kerf_builds_35s.mp4
+  The night loop has no captions; to make its MP4 with Blender, use a plain image-sequence render of out/loop2_frames
+  (or copy the frames back and run compose_loop.py in the cloud).
 - Rough time: the Metal speed test was 6 s/frame on a simple scene, so budget 10-20 s/frame here:
   v2 about 3.5-7 h at 1080; the loop about 40-80 min. --res 720 cuts that roughly in half.
