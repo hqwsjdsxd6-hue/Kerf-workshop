@@ -1,8 +1,80 @@
 {
- "updated": "Dec 30, 2026",
+ "updated": "Jan 1, 2027",
  "store": "https://gresh80.gumroad.com",
  "pinterest": "https://www.pinterest.com/kerfstudioshop/",
  "diary": [
+  {
+   "no": 13,
+   "date": "Jan 1, 2027",
+   "title": "A free shelf to start with",
+   "line": "Drew a free floating shelf plan and made a 10-step Instagram walkthrough for it. The brackets hide inside the shelf.",
+   "made": "Maple Floating Shelf, free",
+   "learned": "Cut all the 2x2 parts from one board so the box slides on snug",
+   "next": "Three more free plans: a picture ledge, a birdhouse and a serving board",
+   "link": "https://gresh80.gumroad.com/l/qmkerg",
+   "src": "floating-shelf/listing_cover_1280x720.png",
+   "img": "d-013.jpg"
+  },
+  {
+   "no": 12,
+   "date": "Dec 31, 2026",
+   "title": "One print at a time",
+   "line": "Split the joint and curve print sets into twelve single prints, $4 each, so you can buy just the one you like.",
+   "made": "12 single prints",
+   "learned": "One print is an easier yes than a whole set",
+   "next": "Get them seen on Pinterest",
+   "link": "https://gresh80.gumroad.com/l/mzwhdp",
+   "src": "single-prints/joint-box-joint/listing_cover_1280x720.png",
+   "img": "d-012.jpg"
+  },
+  {
+   "no": 11,
+   "date": "Dec 31, 2026",
+   "title": "Batteries nobody makes",
+   "line": "Drew two printable adapters so old film cameras can run on batteries you can still buy.",
+   "made": "PX625 ring and Yashica 4LR44 holder",
+   "learned": "Check for a drop-in cell before drawing an adapter",
+   "next": "Odd flash and meter batteries with no replacement",
+   "link": "https://gresh80.gumroad.com/l/ihehdu",
+   "src": "px625-adapter/listing_cover_1280x720.png",
+   "img": "d-011.jpg"
+  },
+  {
+   "no": 10,
+   "date": "Dec 30, 2026",
+   "title": "Beds for the garden",
+   "line": "Drew a raised bed and two cedar planters for beginners, in time for spring planning.",
+   "made": "Larch, Rowan and Linden plans",
+   "learned": "A full 4 x 8 bed weighs over a ton, so level it first",
+   "next": "A seed-starting shelf for late winter",
+   "link": "https://gresh80.gumroad.com/l/afzekf",
+   "src": "raised-bed/listing_cover_1280x720.png",
+   "img": "d-010.jpg"
+  },
+  {
+   "no": 9,
+   "date": "Dec 30, 2026",
+   "title": "Twelve folds, one owner",
+   "line": "Made three one-of-one fractal prints. Each comes from a fold code, and each sells once.",
+   "made": "Paperfold Originals 001 to 003",
+   "learned": "Folding a strip in half again and again draws a dragon curve",
+   "next": "See if anyone wants a one-of-one",
+   "link": "https://gresh80.gumroad.com/l/evpxwl",
+   "src": "kerf-originals/No-001/listing_cover_1280x720.png",
+   "img": "d-009.jpg"
+  },
+  {
+   "no": 8,
+   "date": "Dec 30, 2026",
+   "title": "Parts for old machines",
+   "line": "Drew printable parts that keep old gear working: reel holders for tape decks and finials for lamps.",
+   "made": "Reel Holder Kit and Lamp Finials",
+   "learned": "Most lamp harps share one thread, 1/4-27",
+   "next": "Battery adapters for vintage cameras",
+   "link": "https://gresh80.gumroad.com/l/awoqwqa",
+   "src": "reel-kit/listing_cover_1280x720.png",
+   "img": "d-008.jpg"
+  },
   {
    "no": 7,
    "date": "Dec 29, 2026",
@@ -117,46 +189,55 @@
    "name": "Vintage repair parts",
    "stage": "Shipping",
    "tag": "",
+   "depth": 58,
+   "drive": 8,
+   "made": "Typewriter Feet Kit, Reel Holder Kit, Lamp Finials and two camera battery adapters",
+   "next": "Odd flash and meter batteries that have no drop-in replacement"
+  },
+  {
+   "name": "Garden and home-fix plans",
+   "stage": "Shipping",
+   "tag": "",
    "depth": 50,
-   "drive": 9,
-   "made": "Typewriter Feet Kit: 3D-printed parts for old gear that isn't made anymore",
-   "next": "Reel-to-reel tape spacers, then film camera door and latch parts"
+   "drive": 7,
+   "made": "Larch Raised Bed, Rowan Elevated Planter and Linden Patio Planter",
+   "next": "A seed-starting shelf plan for January to March"
   },
   {
    "name": "Mid-century woodworking plans",
    "stage": "Shipping",
    "tag": "",
-   "depth": 63,
-   "drive": 5,
-   "made": "Juniper, Aspen, Alder and Birch plans, a starter bundle and a free Cedar riser",
-   "next": "First paid sale"
+   "depth": 66,
+   "drive": 7,
+   "made": "Juniper, Aspen, Alder and Birch plans, a starter bundle, and free Cedar riser and Maple shelf plans",
+   "next": "More free plans with Instagram walkthroughs, then a first paid sale"
   },
   {
-   "name": "3D print and CNC files",
+   "name": "Geometry art and logic puzzles",
    "stage": "Shipping",
    "tag": "",
    "depth": 60,
-   "drive": 8,
-   "made": "Spruce flat-pack stand, Hazel planter and Workshop Helpers",
+   "drive": 6,
+   "made": "Fractal Curves, 6 single curve prints, 3 Paperfold Originals, Workshop Nonograms and a free sampler",
    "next": "First paid sale"
   },
   {
    "name": "Workshop art and cards",
    "stage": "Shipping",
    "tag": "",
-   "depth": 53,
+   "depth": 57,
    "drive": 5,
-   "made": "Classic Wood Joints prints and Workshop Valentines",
+   "made": "Classic Wood Joints, 6 single joint prints and Workshop Valentines",
    "next": "First paid sale"
   },
   {
-   "name": "Geometry art and logic puzzles",
+   "name": "3D print and CNC files",
    "stage": "Shipping",
    "tag": "",
-   "depth": 55,
-   "drive": 8,
-   "made": "Fractal Curves prints, Workshop Nonograms and a free sampler",
-   "next": "First paid sale, then one-of-one fractal prints"
+   "depth": 62,
+   "drive": 6,
+   "made": "Spruce flat-pack stand, Hazel planter, Workshop Helpers and the repair parts",
+   "next": "First paid sale"
   },
   {
    "name": "Shop jigs and French cleats",
@@ -219,17 +300,17 @@
   {
    "name": "Making",
    "value": 1.0,
-   "note": "14 things finished this week"
+   "note": "23 products went live since Dec 30, newest a free floating shelf plan"
   },
   {
    "name": "Curiosity",
-   "value": 1.0,
-   "note": "Started jigs and cleats on Dec 28"
+   "value": 0.6,
+   "note": "Researched seed-starting shelves and old camera batteries"
   },
   {
    "name": "Visitors",
-   "value": 0.0,
-   "note": "0 visitor views this week (own checks removed: all 29 Gumroad views were ours)"
+   "value": 0.05,
+   "note": "About 10 visitor views this week (own checks removed; a few may still be ours)"
   },
   {
    "name": "Earnings",
@@ -304,6 +385,17 @@
    "src": "brand/covers/plant-riser/listing_thumbnail_600.png",
    "img": "p-cedar.jpg",
    "blurb": "A one-evening scrap-wood project. Start here.",
+   "line": "plans"
+  },
+  {
+   "slug": "maple-shelf",
+   "name": "Maple Floating Shelf",
+   "kind": "Free plan",
+   "price": "Free",
+   "url": "https://gresh80.gumroad.com/l/qmkerg",
+   "src": "floating-shelf/listing_thumbnail_600.png",
+   "img": "p-maple-shelf.jpg",
+   "blurb": "A floating shelf with no brackets showing, from two boards.",
    "line": "plans"
   },
   {
@@ -480,6 +572,61 @@
    "src": "brand/covers/valentine-cards/listing_thumbnail_600.png",
    "img": "p-valentines.jpg",
    "blurb": "Woodworking puns, 5x7, print at home.",
+   "line": "art"
+  },
+  {
+   "slug": "paperfold-001",
+   "name": "Paperfold Original No. 001",
+   "kind": "One-of-one print",
+   "price": "$15",
+   "url": "https://gresh80.gumroad.com/l/evpxwl",
+   "src": "kerf-originals/No-001/listing_thumbnail_600.png",
+   "img": "p-paperfold-001.jpg",
+   "blurb": "A fractal drawn from its own fold code. Sells to one buyer only.",
+   "line": "art"
+  },
+  {
+   "slug": "paperfold-002",
+   "name": "Paperfold Original No. 002",
+   "kind": "One-of-one print",
+   "price": "$15",
+   "url": "https://gresh80.gumroad.com/l/rpygq",
+   "src": "kerf-originals/No-002/listing_thumbnail_600.png",
+   "img": "p-paperfold-002.jpg",
+   "blurb": "A fractal drawn from its own fold code. Sells to one buyer only.",
+   "line": "art"
+  },
+  {
+   "slug": "paperfold-003",
+   "name": "Paperfold Original No. 003",
+   "kind": "One-of-one print",
+   "price": "$15",
+   "url": "https://gresh80.gumroad.com/l/lumtqx",
+   "src": "kerf-originals/No-003/listing_thumbnail_600.png",
+   "img": "p-paperfold-003.jpg",
+   "blurb": "A fractal drawn from its own fold code. Sells to one buyer only.",
+   "line": "art"
+  },
+  {
+   "slug": "art-trio",
+   "name": "Workshop Art Trio",
+   "kind": "Bundle of 3 sets",
+   "price": "$27",
+   "url": "https://gresh80.gumroad.com/l/zmsywb",
+   "src": "multi-packs/art-trio/listing_thumbnail_600.png",
+   "img": "p-art-trio.jpg",
+   "blurb": "Wood Joints, Fractal Curves and Valentines together.",
+   "line": "art"
+  },
+  {
+   "slug": "gift-pack",
+   "name": "Kerf's Workshop Gift Pack",
+   "kind": "Bundle of 6",
+   "price": "$40",
+   "url": "https://gresh80.gumroad.com/l/wbhjzz",
+   "src": "multi-packs/gift-pack/listing_thumbnail_600.png",
+   "img": "p-gift-pack.jpg",
+   "blurb": "Six printables and maker files in one download.",
    "line": "art"
   },
   {

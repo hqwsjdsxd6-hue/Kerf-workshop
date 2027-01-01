@@ -8,13 +8,19 @@ STORE = os.path.dirname(SITE)
 d = json.load(open(os.path.join(SITE, "data", "kerf.json"), encoding="utf-8"))
 
 def svg(path, cls=""):
-    s = open(os.path.join(STORE, path), encoding="utf-8").read()
+    # Prefer the store copy; fall back to the copy kept in source/ so the repo builds on its own.
+    f = os.path.join(STORE, path)
+    if not os.path.exists(f): f = os.path.join(SITE, "source", os.path.basename(path))
+    s = open(f, encoding="utf-8").read()
     s = re.sub(r"<\?xml[^>]*>", "", s)
     s = re.sub(r"<metadata>.*?</metadata>", "", s, flags=re.S)
     s = re.sub(r'\s(width|height|xmlns:c2pa)="[^"]*"', "", s, count=3)
     return s.replace("<svg", f'<svg aria-hidden="true" class="{cls}"', 1).strip()
 
 mark = svg("brand/logo/kerf-mark-reversed.svg")
+def pic(name):
+    # A missing image (made in a run without project files) shows a plain placeholder instead of a broken picture.
+    return name if name and os.path.exists(os.path.join(SITE, "img", name)) else "placeholder.jpg"
 def ext(url, text, cls=""):
     return f'<a class="{cls}" href="{h(url)}" rel="noopener">{text}</a>'
 def money(n): return f"${n:,.0f}"
@@ -27,7 +33,7 @@ def entry_link(e, label="See it in the store"):
 fund = d["fund"]; fp = pct(fund["earned"], fund["goal"])
 today = f'''<div class="wrap today" id="today">
  <article class="card entry">
-  <img src="img/{h(t['img'])}" alt="" width="720" height="405">
+  <img src="img/{h(pic(t['img']))}" alt="" width="720" height="405">
   <div class="in">
    <div class="date">Log No. {t['no']:03d} · {h(t['date'])}</div>
    <h2>{h(t['title'])}</h2>
@@ -45,7 +51,7 @@ today = f'''<div class="wrap today" id="today">
  </aside>
 </div>'''
 
-diary = "".join(f'''<article class="card"><img src="img/{h(e['img'])}" alt="" loading="lazy" width="720" height="405"><div class="in">
+diary = "".join(f'''<article class="card"><img src="img/{h(pic(e['img']))}" alt="" loading="lazy" width="720" height="405"><div class="in">
  <div class="date">No. {e['no']:03d} · {h(e['date'])}</div><h3>{h(e['title'])}</h3><p>{h(e['line'])}</p>
  <p class="small">Learned: {h(e['learned'])}</p>{entry_link(e, "See it")}</div></article>''' for e in d["diary"])
 
@@ -68,7 +74,7 @@ else:
     wall = '<div class="frame">The first build goes here.</div>' * 1 + '<div class="frame">And the next one here.</div>'
 
 def prod(p, live=True):
-    inner = f'''<img src="img/{h(p['img'])}" alt="" loading="lazy" width="480" height="480"><div class="in">
+    inner = f'''<img src="img/{h(pic(p['img']))}" alt="" loading="lazy" width="480" height="480"><div class="in">
  <h3>{h(p['name'])}</h3><div class="meta"><span>{h(p['kind'])}</span><span class="price">{h(p['price'])}</span></div>
  <span class="small">{h(p['blurb'])}</span>{'' if live else '<span class="soon" style="align-self:start;margin-top:6px">On the bench</span>'}</div>'''
     if live and p.get("url"):
